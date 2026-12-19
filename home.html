@@ -1,68 +1,314 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="مواقيت حمص">
-<title>الشاشة الإسلامية - حمص</title>
-<link id="app-icon" rel="icon" type="image/svg+xml">
-<link id="apple-icon" rel="apple-touch-icon">
-<style>
-  @import url('https://googleapis.com');
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { width: 100vw; height: 100vh; overflow: hidden; background: radial-gradient(circle at center, #1c1915 0%, #050505 100%); color: #fff; font-family: 'Cairo', sans-serif; display: flex; flex-direction: column; justify-content: space-between; padding: 3vh 4vw; border: 6px solid #d4af37; box-shadow: inset 0 0 60px rgba(212, 175, 55, 0.15); }
-  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(212, 175, 55, 0.35); padding-bottom: 1.5vh; }
-  .title { font-family: 'Amiri', serif; font-size: 4vw; color: #f3d06b; text-shadow: 0 2px 15px rgba(212,175,55,0.4); }
-  .city-badge { font-size: 2vw; color: #d4af37; background: rgba(212, 175, 55, 0.1); padding: 0.5vh 2.2vw; border-radius: 50px; border: 1px solid rgba(212, 175, 55, 0.4); font-weight: 700; }
-  .dates { font-size: 1.8vw; text-align: left; color: #e6d5a7; line-height: 1.4; }
-  .owner-name-wrap { text-align: center; margin-top: 3.5vh; margin-bottom: 1vh; }
-  .shiny-gold-name { font-family: 'Amiri', serif; font-size: clamp(24px, 4.5vw, 65px); font-weight: 700; display: inline-block; background: linear-gradient(90deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%); background-size: 200% auto; color: transparent; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.55)); animation: shine 3.5s linear infinite; }
-  @keyframes shine { to { background-position: 200% center; } }
-  .clock-box { text-align: center; margin: auto 0; }
-  .clock-wrap { display: flex; justify-content: center; align-items: baseline; gap: 1.5vw; direction: ltr; }
-  .clock { font-size: 11vw; font-weight: 800; color: #f5d77f; text-shadow: 0 0 35px rgba(212, 175, 55, 0.45); line-height: 1; }
-  .ampm { font-size: 3vw; color: #d4af37; font-weight: 700; }
-  .next-prayer { margin-top: 1.5vh; font-size: 2vw; color: #fce9b5; background: rgba(212, 175, 55, 0.12); display: inline-block; padding: 0.6vh 2.5vw; border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.35); }
-  .prayers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2vw; margin: 1.5vh 0; }
-  .prayer-card { background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(15, 15, 15, 0.85) 100%); border: 2px solid #d4af37; border-radius: 20px; padding: 2vh 1vw; text-align: center; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6); }
-  .prayer-name { font-size: 2.1vw; color: #d4af37; margin-bottom: 0.8vh; font-weight: 700; }
-  .prayer-time { font-size: 2.8vw; font-weight: 800; color: #ffffff; }
-  .azkar-box { background: linear-gradient(90deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.2) 50%, rgba(212,175,55,0.08) 100%); border-top: 2px solid #d4af37; border-bottom: 2px solid #d4af37; padding: 2vh 3vw; border-radius: 12px; text-align: center; font-family: 'Amiri', serif; font-size: 2.6vw; color: #fce9b5; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لعبة السوري</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #12181f;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            touch-action: none;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            color: #007A3D;
+            text-shadow: 0 0 10px rgba(0, 122, 61, 0.5);
+        }
+        .stats {
+            display: flex;
+            gap: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: #1e2732;
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid #2c3a4a;
+        }
+        canvas {
+            background-color: #1b2430;
+            border: 4px solid #007A3D;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            max-width: 95vw;
+            max-height: 75vh;
+        }
+        .controls {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #9baec8;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-  <div class="header">
-    <div class="title">﷽</div>
-    <div class="city-badge">توقيت مدينة حمص</div>
-    <div class="dates"><div id="hijri-date"></div><div id="greg-date"></div></div>
-  </div>
-  <div class="owner-name-wrap"><div class="shiny-gold-name">( عبد الرحمن مصطفى عباس الكن )</div></div>
-  <div class="clock-box">
-    <div class="clock-wrap"><div class="clock" id="clock">00:00:00</div><div class="ampm" id="ampm">ص</div></div>
-    <div class="next-prayer" id="next-prayer"></div>
-  </div>
-  <div class="prayers">
-    <div class="prayer-card"><div class="prayer-name">الفجر</div><div class="prayer-time" id="Fajr">--:--</div></div>
-    <div class="prayer-card"><div class="prayer-name">الظهر</div><div class="prayer-time" id="Dhuhr">--:--</div></div>
-    <div class="prayer-card"><div class="prayer-name">العصر</div><div class="prayer-time" id="Asr">--:--</div></div>
-    <div class="prayer-card"><div class="prayer-name">المغرب</div><div class="prayer-time" id="Maghrib">--:--</div></div>
-    <div class="prayer-card"><div class="prayer-name">العشاء</div><div class="prayer-time" id="Isha">--:--</div></div>
-  </div>
-  <div class="azkar-box" id="zekr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
-<script>
-  const svgIcon = `<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#12100d"/><rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#d4af37" stroke-width="12"/><path d="M275 68c-44 0-80 36-80 80s36 80 80 80c17 0 33-5 46-14-24 6-50-7-58-31-9-26 5-55 31-64 7-2 14-3 21-3-11-30-24-48-40-48z" fill="#f3d06b"/><rect x="92" y="185" width="26" height="235" fill="#d4af37"/><polygon points="88,185 122,185 105,130" fill="#f3d06b"/><rect x="394" y="185" width="26" height="235" fill="#d4af37"/><polygon points="390,185 424,185 407,130" fill="#f3d06b"/><path d="M180 310 C180 225, 332 225, 332 310 Z" fill="#f3d06b"/><path d="M130 330 C130 275, 195 275, 195 330 Z" fill="#d4af37"/><path d="M317 330 C317 275, 382 275, 382 330 Z" fill="#d4af37"/><rect x="125" y="328" width="262" height="92" rx="6" fill="#d4af37"/><rect x="75" y="420" width="362" height="14" rx="7" fill="#fcf6ba"/></svg>`;
-  const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
-  document.getElementById('app-icon').href = svgUrl;
-  const img = new Image();
-  img.onload = () => { const c = document.createElement('canvas'); c.width = 512; c.height = 512; c.getContext('2d').drawImage(img, 0, 0); document.getElementById('apple-icon').href = c.toDataURL('image/png'); };
-  img.src = svgUrl;
-  function calcHomsPrayers(d0){const lat=34.7324,lng=36.7137,tz=3,rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,jd=Math.floor(d0.getTime()/86400000)+2440587.5,d=jd-2451545,g=(357.529+0.98560028*d)%360,q=(280.459+0.98564736*d)%360,L=(q+1.915*Math.sin(rad(g))+0.02*Math.sin(rad(2*g)))%360,e=23.439-0.00000036*d,decl=deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),ra=deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15,eq=q/15-((ra+24)%24),noon=12+tz-lng/15-eq,tA=(a,af)=>noon+(af?1:-1)*(deg(Math.acos(Math.max(-1,Math.min(1,(Math.sin(rad(a))-Math.sin(rad(lat))*Math.sin(rad(decl)))/(Math.cos(rad(lat))*Math.cos(rad(decl)))))))/15),asr=deg(Math.atan(1/(1+Math.tan(rad(Math.abs(lat-decl)))))),raw={Fajr:tA(-18.5,0),Dhuhr:noon+0.03,Asr:tA(asr,1),Maghrib:tA(-0.833,1),Isha:tA(-17.5,1)},res={};for(let k in raw){let t=(raw[k]+24)%24,h=Math.floor(t),m=Math.round((t-h)*60);if(m===60){h=(h+1)%24;m=0}res[k]=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`}return res}
-  function to12(t){let[h,m]=t.split(':').map(Number),s=h>=12?'م':'ص';h=h%12||12;return`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} ${s}`}
-  function updateAll(){const n=new Date();let h=n.getHours(),m=String(n.getMinutes()).padStart(2,'0'),s=String(n.getSeconds()).padStart(2,'0'),ap=h>=12?'م':'ص';h=h%12||12;document.getElementById('clock').textContent=`${String(h).padStart(2,'0')}:${m}:${s}`;document.getElementById('ampm').textContent=ap;document.getElementById('greg-date').textContent=n.toLocaleDateString('ar-SY',{weekday:'long',year:'numeric',month:'long',day:'numeric'});try{document.getElementById('hijri-date').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(n)}catch(e){}const pT=calcHomsPrayers(n);['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(p=>document.getElementById(p).textContent=to12(pT[p]));const lst=[{name:'الفجر',time:pT.Fajr},{name:'الظهر',time:pT.Dhuhr},{name:'العصر',time:pT.Asr},{name:'المغرب',time:pT.Maghrib},{name:'العشاء',time:pT.Isha}];let nx=null,md=Infinity;for(let p of lst){let[ph,pm]=p.time.split(':').map(Number),pD=new Date(n.getFullYear(),n.getMonth(),n.getDate(),ph,pm,0);if(pD<=n)pD.setDate(pD.getDate()+1);let df=pD-n;if(df<md){md=df;nx=p}}document.getElementById('next-prayer').textContent=`المتبقي لصلاة ${nx.name}: ${String(Math.floor(md/3600000)).padStart(2,'0')}:${String(Math.floor((md%3600000)/60000)).padStart(2,'0')}:${String(Math.floor((md%60000)/1000)).padStart(2,'0')}`}
-  setInterval(updateAll,1000);updateAll();
-  const az=["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ","أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ","لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","اسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ"];let ix=0;setInterval(()=>{ix=(ix+1)%az.length;document.getElementById('zekr').textContent=az[ix]},30000);
-</script>
-</body>
-</html>
+
+    <div class="header">
+        <canvas id="flagCanvas" width="60" height="40"></canvas>
+        <h1>السوري</h1>
+    </div>
+
+    <div class="stats">
+        <span id="scoreBoard">المسافة: 0</span>
+        <span id="starBoard">النجوم: 0 ⭐️</span>
+    </div>
+
+    <canvas id="gameCanvas" width="360" height="580"></canvas>
+    <div class="controls">للهاتف: اسحب يمين، يسار، أو للأعلى للقفز | للكمبيوتر: الأسهم و Space</div>
+
+    <script>
+        // --- 1. رسم علم سوريا الأخضر الجديد ---
+        const flagCanvas = document.getElementById("flagCanvas");
+        const fCtx = flagCanvas.getContext("2d");
+
+        function drawSyrianFlag(ctx, x, y, w, h) {
+            const stripeH = h / 3;
+            // الأخضر في الأعلى
+            ctx.fillStyle = "#007A3D";
+            ctx.fillRect(x, y, w, stripeH);
+            // الأبيض في الوسط
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(x, y + stripeH, w, stripeH);
+            // الأسود في الأسفل
+            ctx.fillStyle = "#000000";
+            ctx.fillRect(x, y + stripeH * 2, w, stripeH);
+
+            // النجوم الحمراء الثلاث في الوسط
+            ctx.fillStyle = "#CE1126";
+            const starPositions = [w * 0.25, w * 0.5, w * 0.75];
+            starPositions.forEach(sx => {
+                drawStarShape(ctx, x + sx, y + h / 2, 5, stripeH * 0.35, stripeH * 0.15);
+            });
+        }
+
+        function drawStarShape(ctx, cx, cy, spikes, outerRadius, innerRadius) {
+            let rot = Math.PI / 2 * 3;
+            let x = cx;
+            let y = cy;
+            let step = Math.PI / spikes;
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - outerRadius);
+            for (let i = 0; i < spikes; i++) {
+                x = cx + Math.cos(rot) * outerRadius;
+                y = cy + Math.sin(rot) * outerRadius;
+                ctx.lineTo(x, y);
+                rot += step;
+
+                x = cx + Math.cos(rot) * innerRadius;
+                y = cy + Math.sin(rot) * innerRadius;
+                ctx.lineTo(x, y);
+                rot += step;
+            }
+            ctx.lineTo(cx, cy - outerRadius);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // رسم العلم في الشعار العلوي
+        drawSyrianFlag(fCtx, 0, 0, 60, 40);
+
+        // --- 2. إعدادات اللعبة الأساسية ---
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        const scoreBoard = document.getElementById("scoreBoard");
+        const starBoard = document.getElementById("starBoard");
+
+        // إحداثيات المسارات الثلاثة (يسار، وسط، يمين)
+        const lanes =;
+        let currentLane = 1;
+
+        let player = {
+            x: lanes[currentLane],
+            y: 490,
+            size: 44,
+            isJumping: false,
+            jumpHeight: 0,
+            jumpSpeed: 0
+        };
+
+        let obstacles = [];
+        let stars = [];
+        let score = 0;
+        let starCount = 0;
+        let gameSpeed = 5;
+        let isGameOver = false;
+        let frameCount = 0;
+        let roadOffset = 0;
+
+        // --- 3. التحكم عبر لوحة المفاتيح ---
+        document.addEventListener("keydown", (e) => {
+            if (isGameOver && e.code === "Space") {
+                resetGame();
+                return;
+            }
+            if (e.key === "ArrowLeft" || e.key === "a") moveLeft();
+            else if (e.key === "ArrowRight" || e.key === "d") moveRight();
+            else if (e.key === "ArrowUp" || e.code === "Space") jump();
+        });
+
+        // --- 4. التحكم عبر اللمس (Swipe) للهواتف ---
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        canvas.addEventListener("touchstart", (e) => {
+            if (isGameOver) {
+                resetGame();
+                return;
+            }
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: false });
+
+        canvas.addEventListener("touchend", (e) => {
+            if (isGameOver) return;
+            let touchEndX = e.changedTouches[0].screenX;
+            let touchEndY = e.changedTouches[0].screenY;
+            handleSwipe(touchStartX, touchStartY, touchEndX, touchEndY);
+        }, { passive: false });
+
+        function handleSwipe(startX, startY, endX, endY) {
+            let diffX = endX - startX;
+            let diffY = endY - startY;
+
+            if (Math.abs(diffX) > Math.abs(diffY)) {
+                if (diffX > 30) moveRight();
+                else if (diffX < -30) moveLeft();
+            } else {
+                if (diffY < -30) jump();
+            }
+        }
+
+        function moveLeft() {
+            if (currentLane > 0) currentLane--;
+        }
+
+        function moveRight() {
+            if (currentLane < 2) currentLane++;
+        }
+
+        function jump() {
+            if (!player.isJumping) {
+                player.isJumping = true;
+                player.jumpSpeed = 13;
+            }
+        }
+
+        // --- 5. توليد العوائق والنجوم ---
+        function spawnEntities() {
+            const lane1 = Math.floor(Math.random() * 3);
+            
+            obstacles.push({
+                x: lanes[lane1],
+                y: -50,
+                width: 55,
+                height: 40
+            });
+
+            let availableLanes = [0, 1, 2].filter(l => l !== lane1);
+            const starLane = availableLanes[Math.floor(Math.random() * availableLanes.length)];
+            
+            if (Math.random() > 0.3) {
+                stars.push({
+                    x: lanes[starLane],
+                    y: -50,
+                    radius: 15
+                });
+            }
+        }
+
+        // --- 6. تحديث منطق اللعبة ---
+        function update() {
+            if (isGameOver) return;
+
+            frameCount++;
+            roadOffset = (roadOffset + gameSpeed) % 40;
+
+            if (frameCount % 8 === 0) {
+                score++;
+                scoreBoard.innerText = "المسافة: " + score;
+                if (score % 60 === 0) gameSpeed += 0.4;
+            }
+
+            let targetX = lanes[currentLane];
+            player.x += (targetX - player.x) * 0.25;
+
+            if (player.isJumping) {
+                player.jumpHeight += player.jumpSpeed;
+                player.jumpSpeed -= 0.85;
+                if (player.jumpHeight <= 0) {
+                    player.jumpHeight = 0;
+                    player.isJumping = false;
+                }
+            }
+
+            if (frameCount % Math.max(35, Math.floor(65 - gameSpeed * 2)) === 0) {
+                spawnEntities();
+            }
+
+            for (let i = 0; i < obstacles.length; i++) {
+                let obs = obstacles[i];
+                obs.y += gameSpeed;
+
+                let hitX = Math.abs(player.x - obs.x) < 38;
+                let hitY = Math.abs(player.y - obs.y) < 32;
+
+                if (hitX && hitY && player.jumpHeight < 30) {
+                    isGameOver = true;
+                }
+            }
+
+            for (let i = stars.length - 1; i >= 0; i--) {
+                let st = stars[i];
+                st.y += gameSpeed;
+
+                let hitX = Math.abs(player.x - st.x) < 35;
+                let hitY = Math.abs(player.y - st.y) < 35;
+
+                if (hitX && hitY) {
+                    starCount++;
+                    score += 10;
+                    starBoard.innerText = "النجوم: " + starCount + " ⭐️";
+                    scoreBoard.innerText = "المسافة: " + score;
+                    stars.splice(i, 1);
+                }
+            }
+
+            obstacles = obstacles.filter(obs => obs.y < canvas.height + 50);
+            stars = stars.filter(st => st.y < canvas.height + 50);
+        }
+
+        // --- 7. الرسم على الشاشة ---
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // رسم خطوط المسارات المتحركة
+            ctx.strokeStyle = "#2c3a4a";
+            ctx.lineWidth = 4;
+            ctx.setLineDash([20, 20]);
+            ctx.lineDashOffset = -roadOffset;
+
+            for (let i = 1; i < 3; i++) {
+                ctx.beginPath();
