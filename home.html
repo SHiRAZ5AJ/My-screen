@@ -9,7 +9,6 @@
 <meta name="theme-color" content="#050505">
 <title>الشاشة الإسلامية - حمص</title>
 
-<!-- أيقونة التطبيق المخصصة: هلال ومسجد خالد بن الوليد -->
 <link id="app-icon" rel="icon" type="image/svg+xml">
 <link id="apple-icon" rel="apple-touch-icon">
 
@@ -32,7 +31,6 @@
   .city-badge { font-size: 2vw; color: #d4af37; background: rgba(212, 175, 55, 0.1); padding: 0.5vh 2.2vw; border-radius: 50px; border: 1px solid rgba(212, 175, 55, 0.4); font-weight: 700; }
   .dates { font-size: 1.8vw; text-align: left; color: #e6d5a7; line-height: 1.4; }
 
-  /* تنسيق الاسم الكبير باللون الذهبي اللامع فوق التوقيت */
   .owner-name-wrap {
     text-align: center;
     margin-top: 3.5vh;
@@ -43,14 +41,7 @@
     font-size: clamp(24px, 4.5vw, 65px);
     font-weight: 700;
     display: inline-block;
-    background: linear-gradient(
-      90deg,
-      #bf953f 0%,
-      #fcf6ba 25%,
-      #b38728 50%,
-      #fbf5b7 75%,
-      #aa771c 100%
-    );
+    background: linear-gradient(90deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
     background-size: 200% auto;
     color: transparent;
     -webkit-background-clip: text;
@@ -58,7 +49,6 @@
     filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.55));
     animation: shine 3.5s linear infinite;
   }
-
   @keyframes shine {
     to { background-position: 200% center; }
   }
@@ -101,7 +91,6 @@
     </div>
   </div>
 
-  <!-- الاسم الكبير بالذهبي اللامع -->
   <div class="owner-name-wrap">
     <div class="shiny-gold-name">( عبد الرحمن مصطفى عباس الكن )</div>
   </div>
@@ -125,51 +114,43 @@
   <div class="azkar-box" id="zekr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
 
 <script>
-  // 1. توليد أيقونة الهلال ومسجد خالد بن الوليد بدقة عالية للشاشة الرئيسية
   (function generateKhaledMosqueIcon() {
-    const svgIcon = `
-      <svg xmlns="http://w3.org" viewBox="0 0 512 512">
-        <defs>
-          <radialGradient id="bg" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#262018"/>
-            <stop offset="100%" stop-color="#070707"/>
-          </radialGradient>
-          <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fcf6ba"/>
-            <stop offset="50%" stop-color="#d4af37"/>
-            <stop offset="100%" stop-color="#996515"/>
-          </linearGradient>
-        </defs>
-        <rect width="512" height="512" rx="110" fill="url(#bg)"/>
-        <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="url(#gold)" stroke-width="10"/>
-        <!-- الهلال الذهبي -->
-        <path d="M275 68c-44 0-80 36-80 80s36 80 80 80c17 0 33-5 46-14-24 6-50-7-58-31-9-26 5-55 31-64 7-2 14-3 21-3-11-30-24-48-40-48z" fill="url(#gold)"/>
-        <!-- المئذنة اليسرى -->
-        <rect x="92" y="185" width="26" height="235" fill="url(#gold)"/>
-        <polygon points="88,185 122,185 105,130" fill="url(#gold)"/>
-        <rect x="85" y="235" width="40" height="8" rx="4" fill="#fcf6ba"/>
-        <rect x="85" y="295" width="40" height="8" rx="4" fill="#fcf6ba"/>
-        <!-- المئذنة اليمنى -->
-        <rect x="394" y="185" width="26" height="235" fill="url(#gold)"/>
-        <polygon points="390,185 424,185 407,130" fill="url(#gold)"/>
-        <rect x="387" y="235" width="40" height="8" rx="4" fill="#fcf6ba"/>
-        <rect x="387" y="295" width="40" height="8" rx="4" fill="#fcf6ba"/>
-        <!-- القبة الكبيرة الوسطى والقباب الجانبية لمسجد خالد بن الوليد -->
-        <path d="M180 310 C180 225, 332 225, 332 310 Z" fill="url(#gold)"/>
-        <path d="M130 330 C130 275, 195 275, 195 330 Z" fill="url(#gold)" opacity="0.9"/>
-        <path d="M317 330 C317 275, 382 275, 382 330 Z" fill="url(#gold)" opacity="0.9"/>
-        <!-- جسم المسجد والأقواس -->
-        <rect x="125" y="328" width="262" height="92" rx="6" fill="url(#gold)"/>
-        <path d="M232 420 V368 a24 24 0 0 1 48 0 V420 Z" fill="#12100d"/>
-        <path d="M162 420 V378 a16 16 0 0 1 32 0 V420 Z" fill="#12100d"/>
-        <path d="M318 420 V378 a16 16 0 0 1 32 0 V420 Z" fill="#12100d"/>
-        <rect x="75" y="420" width="362" height="14" rx="7" fill="#fcf6ba"/>
-      </svg>`;
+    const svgIcon = `<svg xmlns="http://w3.org" viewBox="0 0 512 512">
+      <defs>
+        <radialGradient id="bg" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#262018"/>
+          <stop offset="100%" stop-color="#070707"/>
+        </radialGradient>
+        <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fcf6ba"/>
+          <stop offset="50%" stop-color="#d4af37"/>
+          <stop offset="100%" stop-color="#996515"/>
+        </linearGradient>
+      </defs>
+      <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+      <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="url(#gold)" stroke-width="10"/>
+      <path d="M275 68c-44 0-80 36-80 80s36 80 80 80c17 0 33-5 46-14-24 6-50-7-58-31-9-26 5-55 31-64 7-2 14-3 21-3-11-30-24-48-40-48z" fill="url(#gold)"/>
+      <rect x="92" y="185" width="26" height="235" fill="url(#gold)"/>
+      <polygon points="88,185 122,185 105,130" fill="url(#gold)"/>
+      <rect x="85" y="235" width="40" height="8" rx="4" fill="#fcf6ba"/>
+      <rect x="85" y="295" width="40" height="8" rx="4" fill="#fcf6ba"/>
+      <rect x="394" y="185" width="26" height="235" fill="url(#gold)"/>
+      <polygon points="390,185 424,185 407,130" fill="url(#gold)"/>
+      <rect x="387" y="235" width="40" height="8" rx="4" fill="#fcf6ba"/>
+      <rect x="387" y="295" width="40" height="8" rx="4" fill="#fcf6ba"/>
+      <path d="M180 310 C180 225, 332 225, 332 310 Z" fill="url(#gold)"/>
+      <path d="M130 330 C130 275, 195 275, 195 330 Z" fill="url(#gold)" opacity="0.9"/>
+      <path d="M317 330 C317 275, 382 275, 382 330 Z" fill="url(#gold)" opacity="0.9"/>
+      <rect x="125" y="328" width="262" height="92" rx="6" fill="url(#gold)"/>
+      <path d="M232 420 V368 a24 24 0 0 1 48 0 V420 Z" fill="#12100d"/>
+      <path d="M162 420 V378 a16 16 0 0 1 32 0 V420 Z" fill="#12100d"/>
+      <path d="M318 420 V378 a16 16 0 0 1 32 0 V420 Z" fill="#12100d"/>
+      <rect x="75" y="420" width="362" height="14" rx="7" fill="#fcf6ba"/>
+    </svg>`;
 
     const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
     document.getElementById('app-icon').href = svgUrl;
 
-    // تحويل الأيقونة لصورة PNG لكي يتعرف عليها الآيفون (Apple Touch Icon) بدقة عالية
     const img = new Image();
     img.onload = function() {
       const canvas = document.createElement('canvas');
@@ -182,7 +163,6 @@
     img.src = svgUrl;
   })();
 
-  // 2. حساب مواقيت الصلاة فلكياً لمدينة حمص
   function calcHomsPrayers(date) {
     const lat = 34.7324, lng = 36.7137, tz = 3;
     const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
@@ -222,3 +202,20 @@
     }
     return res;
   }
+
+  function to12Hour(time24) {
+    let [h, m] = time24.split(':').map(Number);
+    let suffix = h >= 12 ? 'م' : 'ص';
+    h = h % 12 || 12;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${suffix}`;
+  }
+
+  function updateAll() {
+    const now = new Date();
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+    const ampm = h >= 12 ? 'م' : 'ص';
+    h = h % 12 || 12;
+    document.getElementById('clock').textContent = `${String(h).padStart(2, '0')}:${m}:${s}`;
+    document.getElementById('ampm').textContent = ampm;
