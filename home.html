@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الواجهة الإسلامية الرقمية - حمص</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: rgba(20, 28, 43, 0.85);
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 60%),
+      radial-gradient(rgba(212, 175, 55, 0.07) 1px, transparent 1px);
+    background-size: 100% 100%, 36px 36px;
+    color: var(--text-main);
+    font-family: 'Cairo', sans-serif;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5vh 3.5vw;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 20px;
+    padding: 1.8vh 2.5vw;
+  }
+
+  .location-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.8vw;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .dates-box {
+    text-align: left;
+  }
+
+  .hijri-date {
+    font-size: 1.9vw;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .gregorian-date {
+    font-size: 1.3vw;
+    color: var(--text-muted);
+  }
+
+  .center-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr;
+    gap: 2.5vw;
+    align-items: stretch;
+    height: 52vh;
+  }
+
+  .clock-card, .dhikr-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 24px;
+    padding: 3vh 2.5vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+  }
+
+  .digital-clock {
+    font-size: 6.5vw;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--text-main);
+    line-height: 1.1;
+    direction: ltr;
+  }
+
+  .digital-clock span.seconds {
+    font-size: 3vw;
+    color: var(--gold);
+  }
+
+  .ampm {
+    font-size: 1.8vw;
+    color: var(--gold);
+    font-weight: 700;
+    margin-top: 0.5vh;
+  }
+
+  .countdown-box {
+    margin-top: 3vh;
+    padding: 1.5vh 2.5vw;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 16px;
+    width: 100%;
+  }
+
+  .countdown-title {
+    font-size: 1.4vw;
+    color: var(--gold-light);
+  }
+
+  .countdown-timer {
+    font-size: 2.6vw;
+    font-weight: 800;
+    color: var(--gold);
+    direction: ltr;
+    margin-top: 0.5vh;
+  }
+
+  .dhikr-title {
+    font-size: 1.4vw;
+    color: var(--gold);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding-bottom: 1vh;
+    margin-bottom: 2.5vh;
+    width: 60%;
+  }
+
+  .dhikr-text {
+    font-family: 'Amiri', serif;
+    font-size: 2.8vw;
+    line-height: 1.7;
+    color: var(--text-main);
+    transition: opacity 0.6s ease;
+  }
+
+  .dhikr-source {
+    margin-top: 2.5vh;
+    font-size: 1.3vw;
+    color: var(--text-muted);
+  }
+
+  .prayers-bar {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5vw;
+  }
+
+  .prayer-item {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 2vh 1vw;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .prayer-item.active {
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.25), rgba(20, 28, 43, 0.9));
+    border: 2px solid var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+  }
+
+  .prayer-name {
+    font-size: 1.6vw;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.8vh;
+  }
+
+  .prayer-item.active .prayer-name {
+    color: var(--gold-light);
+  }
+
+  .prayer-time {
+    font-size: 2.3vw;
+    font-weight: 800;
+    color: var(--text-main);
+    direction: ltr;
+  }
+
+  .prayer-item.active .prayer-time {
+    color: var(--gold);
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="location-badge">
+      <span>🕌</span>
+      <span>حمص - سوريا</span>
+    </div>
+    <div class="dates-box">
+      <div class="hijri-date" id="hijri-date">جاري تحميل التاريخ الهجري...</div>
+      <div class="gregorian-date" id="gregorian-date"></div>
+    </div>
+  </div>
+
+  <div class="center-grid">
+    <div class="clock-card">
+      <div class="digital-clock" id="clock">00:00<span class="seconds">:00</span></div>
+      <div class="ampm" id="ampm">--</div>
+      <div class="countdown-box">
+        <div class="countdown-title" id="next-prayer-label">المتبقي للصلاة القادمة</div>
+        <div class="countdown-timer" id="countdown">--:--:--</div>
+      </div>
+    </div>
+
+    <div class="dhikr-card">
+      <div class="dhikr-title">آية وذكر</div>
+      <div class="dhikr-text" id="dhikr-text">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div>
+      <div class="dhikr-source" id="dhikr-source">سورة الرعد - آية 28</div>
+    </div>
+  </div>
+
+  <div class="prayers-bar">
+    <div class="prayer-item" id="card-Fajr">
+      <div class="prayer-name">الفجر</div>
+      <div class="prayer-time" id="time-Fajr">--:--</div>
+    </div>
+    <div class="prayer-item" id="card-Sunrise">
+      <div class="prayer-name">الشروق</div>
+      <div class="prayer-time" id="time-Sunrise">--:--</div>
+    </div>
+    <div class="prayer-item" id="card-Dhuhr">
+      <div class="prayer-name">الظهر</div>
+      <div class="prayer-time" id="time-Dhuhr">--:--</div>
+    </div>
+    <div class="prayer-item" id="card-Asr">
+      <div class="prayer-name">العصر</div>
+      <div class="prayer-time" id="time-Asr">--:--</div>
+    </div>
+    <div class="prayer-item" id="card-Maghrib">
+      <div class="prayer-name">المغرب</div>
+      <div class="prayer-time" id="time-Maghrib">--:--</div>
+    </div>
+    <div class="prayer-item" id="card-Isha">
+      <div class="prayer-name">العشاء</div>
+      <div class="prayer-time" id="time-Isha">--:--</div>
+    </div>
+  </div>
+
+<script>
+  const adhkarList = [
+    { text: "﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾", source: "سورة الرعد - آية 28" },
+    { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ", source: "متفق عليه" },
+    { text: "﴿ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾", source: "سورة الشرح" },
+    { text: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ", source: "الصلاة على النبي ﷺ" },
+    { text: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", source: "دعاء ذي النون" },
+    { text: "﴿ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ ﴾", source: "سورة البقرة - آية 201" },
+    { text: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ", source: "أذكار الاستغفار" },
+    { text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ", source: "أذكار الصباح والمساء" }
+  ];
+
+  let dhikrIndex = 0;
+  function rotateDhikr() {
+    const textEl = document.getElementById('dhikr-text');
+    const sourceEl = document.getElementById('dhikr-source');
+    textEl.style.opacity = 0;
+    setTimeout(() => {
+      dhikrIndex = (dhikrIndex + 1) % adhkarList.length;
+      textEl.textContent = adhkarList[dhikrIndex].text;
+      sourceEl.textContent = adhkarList[dhikrIndex].source;
+      textEl.style.opacity = 1;
+    }, 600);
+  }
+  setInterval(rotateDhikr, 30000);
+
+  let prayerTimesData = null;
+
+  async function fetchPrayerTimes() {
+    try {
+      const response = await fetch('https://aladhan.com');
+      const data = await response.json();
+      if (data.code === 200) {
+        prayerTimesData = data.data.timings;
+        const hijri = data.data.date.hijri;
+        document.getElementById('hijri-date').textContent = `${hijri.weekday.ar} ${hijri.day} ${hijri.month.ar} ${hijri.year} هـ`;
+        
+        const keys = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+        keys.forEach(key => {
+          document.getElementById(`time-${key}`).textContent = format12Hour(prayerTimesData[key]);
+        });
+      }
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
+
+  function format12Hour(time24) {
+    const [h, m] = time24.split(':').map(Number);
+    const hour12 = h % 12 || 12;
+    return `${String(hour12).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  }
+
+  function updateClockAndCountdown() {
+    const now = new Date();
+    
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('gregorian-date').textContent = now.toLocaleDateString('ar-SY', options);
+
+    let hours = now.getHours();
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    const ampm = hours >= 12 ? 'مساءً' : 'صباحًا';
+    hours = hours % 12 || 12;
+
+    document.getElementById('clock').innerHTML = `${String(hours).padStart(2, '0')}:${minutes}<span class="seconds">:${seconds}</span>`;
+    document.getElementById('ampm').textContent = ampm;
+
+    if (prayerTimesData) {
+      const prayers = [
+        { key: 'Fajr', name: 'صلاة الفجر' },
+        { key: 'Sunrise', name: 'الشروق' },
+        { key: 'Dhuhr', name: 'صلاة الظهر' },
+        { key: 'Asr', name: 'صلاة العصر' },
+        { key: 'Maghrib', name: 'صلاة المغرب' },
+        { key: 'Isha', name: 'صلاة العشاء' }
+      ];
+
+      let nextPrayer = null;
+      let minDiff = Infinity;

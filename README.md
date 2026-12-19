@@ -1,2 +1,0 @@
-# My-screen
- index.html
