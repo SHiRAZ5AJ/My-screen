@@ -3,312 +3,311 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>لعبة السوري</title>
+    <title>السوري</title>
     <style>
         * {
             box-sizing: border-box;
             user-select: none;
             -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
-        body {
+        html, body {
             margin: 0;
             padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #11181c;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+            position: fixed; /* يمنع سحب الشاشة للأسفل في الآيفون */
+            touch-action: none;
+        }
+        .container {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            height: 100vh;
-            background-color: #12181f;
-            color: white;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden;
-            touch-action: none;
+            justify-content: space-between;
+            height: 100%;
+            padding: 15px 10px 25px 10px;
         }
         .header {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 10px;
+            gap: 12px;
         }
-        .header h1 {
-            margin: 0;
-            font-size: 28px;
-            color: #007A3D;
-            text-shadow: 0 0 10px rgba(0, 122, 61, 0.5);
-        }
-        .stats {
+        .logo-box {
+            width: 50px;
+            height: 38px;
+            border: 3px solid #10b981;
+            border-radius: 10px;
+            background-color: #1f2937;
             display: flex;
-            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #10b981;
+        }
+        .stats-bar {
+            background-color: #1f2937;
+            padding: 8px 25px;
+            border-radius: 25px;
             font-size: 18px;
             font-weight: bold;
-            margin-bottom: 10px;
-            background: #1e2732;
-            padding: 8px 20px;
-            border-radius: 20px;
-            border: 1px solid #2c3a4a;
+            display: flex;
+            gap: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
         }
         canvas {
-            background-color: #1b2430;
-            border: 4px solid #007A3D;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-            max-width: 95vw;
-            max-height: 75vh;
+            background-color: #24303c;
+            border: 3px solid #10b981;
+            border-radius: 14px;
+            width: 92vw;
+            max-width: 380px;
+            height: 65vh;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
         }
-        .controls {
-            margin-top: 10px;
+        .instructions {
             font-size: 14px;
-            color: #9baec8;
+            color: #9ca3af;
             text-align: center;
         }
     </style>
 </head>
 <body>
 
+<div class="container">
     <div class="header">
-        <canvas id="flagCanvas" width="60" height="40"></canvas>
-        <h1>السوري</h1>
+        <div class="title">السوري</div>
+        <div class="logo-box">🏃</div>
     </div>
 
-    <div class="stats">
-        <span id="scoreBoard">المسافة: 0</span>
-        <span id="starBoard">النجوم: 0 ⭐️</span>
+    <div class="stats-bar">
+        <div>المسافة: <span id="distance">0</span></div>
+        <div>النجوم: <span id="stars">0</span> ⭐</div>
     </div>
 
-    <canvas id="gameCanvas" width="360" height="580"></canvas>
-    <div class="controls">للهاتف: اسحب يمين، يسار، أو للأعلى للقفز | للكمبيوتر: الأسهم و Space</div>
+    <canvas id="gameCanvas" width="340" height="500"></canvas>
 
-    <script>
-        // --- 1. رسم علم سوريا الأخضر الجديد ---
-        const flagCanvas = document.getElementById("flagCanvas");
-        const fCtx = flagCanvas.getContext("2d");
+    <div class="instructions">
+        اسحب يمين، يسار، أو للأعلى للقفز
+    </div>
+</div>
 
-        function drawSyrianFlag(ctx, x, y, w, h) {
-            const stripeH = h / 3;
-            // الأخضر في الأعلى
-            ctx.fillStyle = "#007A3D";
-            ctx.fillRect(x, y, w, stripeH);
-            // الأبيض في الوسط
-            ctx.fillStyle = "#FFFFFF";
-            ctx.fillRect(x, y + stripeH, w, stripeH);
-            // الأسود في الأسفل
-            ctx.fillStyle = "#000000";
-            ctx.fillRect(x, y + stripeH * 2, w, stripeH);
+<script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const distanceEl = document.getElementById("distance");
+    const starsEl = document.getElementById("stars");
 
-            // النجوم الحمراء الثلاث في الوسط
-            ctx.fillStyle = "#CE1126";
-            const starPositions = [w * 0.25, w * 0.5, w * 0.75];
-            starPositions.forEach(sx => {
-                drawStarShape(ctx, x + sx, y + h / 2, 5, stripeH * 0.35, stripeH * 0.15);
-            });
+    // إحداثيات المسارات الثلاثة (تم تصحيحها)
+    const lanes =;
+    let currentLane = 1;
+
+    // بيانات اللاعب
+    const player = {
+        width: 40,
+        height: 40,
+        baseY: 420,
+        y: 420,
+        isJumping: false,
+        jumpTimer: 0,
+        color: "#10b981"
+    };
+
+    let obstacles = [];
+    let collectibles = [];
+    let distance = 0;
+    let stars = 0;
+    let speed = 5;
+    let isGameOver = false;
+    let frame = 0;
+
+    // دوال الحركة
+    function moveLeft() {
+        if (currentLane > 0) currentLane--;
+    }
+    function moveRight() {
+        if (currentLane < 2) currentLane++;
+    }
+    function jump() {
+        if (!player.isJumping) {
+            player.isJumping = true;
+            player.jumpTimer = 32;
         }
+    }
 
-        function drawStarShape(ctx, cx, cy, spikes, outerRadius, innerRadius) {
-            let rot = Math.PI / 2 * 3;
-            let x = cx;
-            let y = cy;
-            let step = Math.PI / spikes;
+    // التحكم باللمس للهواتف (آيفون وأندرويد)
+    let touchStartX = 0;
+    let touchStartY = 0;
 
-            ctx.beginPath();
-            ctx.moveTo(cx, cy - outerRadius);
-            for (let i = 0; i < spikes; i++) {
-                x = cx + Math.cos(rot) * outerRadius;
-                y = cy + Math.sin(rot) * outerRadius;
-                ctx.lineTo(x, y);
-                rot += step;
-
-                x = cx + Math.cos(rot) * innerRadius;
-                y = cy + Math.sin(rot) * innerRadius;
-                ctx.lineTo(x, y);
-                rot += step;
-            }
-            ctx.lineTo(cx, cy - outerRadius);
-            ctx.closePath();
-            ctx.fill();
+    document.addEventListener("touchstart", (e) => {
+        if (isGameOver) {
+            resetGame();
+            return;
         }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, { passive: false });
 
-        // رسم العلم في الشعار العلوي
-        drawSyrianFlag(fCtx, 0, 0, 60, 40);
+    document.addEventListener("touchend", (e) => {
+        if (isGameOver) return;
+        let touchEndX = e.changedTouches[0].clientX;
+        let touchEndY = e.changedTouches[0].clientY;
 
-        // --- 2. إعدادات اللعبة الأساسية ---
-        const canvas = document.getElementById("gameCanvas");
-        const ctx = canvas.getContext("2d");
-        const scoreBoard = document.getElementById("scoreBoard");
-        const starBoard = document.getElementById("starBoard");
+        let diffX = touchEndX - touchStartX;
+        let diffY = touchEndY - touchStartY;
 
-        // إحداثيات المسارات الثلاثة (يسار، وسط، يمين)
-        const lanes =;
-        let currentLane = 1;
-
-        let player = {
-            x: lanes[currentLane],
-            y: 490,
-            size: 44,
-            isJumping: false,
-            jumpHeight: 0,
-            jumpSpeed: 0
-        };
-
-        let obstacles = [];
-        let stars = [];
-        let score = 0;
-        let starCount = 0;
-        let gameSpeed = 5;
-        let isGameOver = false;
-        let frameCount = 0;
-        let roadOffset = 0;
-
-        // --- 3. التحكم عبر لوحة المفاتيح ---
-        document.addEventListener("keydown", (e) => {
-            if (isGameOver && e.code === "Space") {
-                resetGame();
-                return;
-            }
-            if (e.key === "ArrowLeft" || e.key === "a") moveLeft();
-            else if (e.key === "ArrowRight" || e.key === "d") moveRight();
-            else if (e.key === "ArrowUp" || e.code === "Space") jump();
-        });
-
-        // --- 4. التحكم عبر اللمس (Swipe) للهواتف ---
-        let touchStartX = 0;
-        let touchStartY = 0;
-
-        canvas.addEventListener("touchstart", (e) => {
-            if (isGameOver) {
-                resetGame();
-                return;
-            }
-            touchStartX = e.changedTouches[0].screenX;
-            touchStartY = e.changedTouches[0].screenY;
-        }, { passive: false });
-
-        canvas.addEventListener("touchend", (e) => {
-            if (isGameOver) return;
-            let touchEndX = e.changedTouches[0].screenX;
-            let touchEndY = e.changedTouches[0].screenY;
-            handleSwipe(touchStartX, touchStartY, touchEndX, touchEndY);
-        }, { passive: false });
-
-        function handleSwipe(startX, startY, endX, endY) {
-            let diffX = endX - startX;
-            let diffY = endY - startY;
-
+        // التأكد أن الحركة سحب وليست لمسة عادية
+        if (Math.abs(diffX) > 25 || Math.abs(diffY) > 25) {
             if (Math.abs(diffX) > Math.abs(diffY)) {
-                if (diffX > 30) moveRight();
-                else if (diffX < -30) moveLeft();
+                if (diffX > 0) moveRight();
+                else moveLeft();
             } else {
-                if (diffY < -30) jump();
+                if (diffY < 0) jump();
+            }
+        }
+    }, { passive: false });
+
+    // إعادة التشغيل
+    function resetGame() {
+        currentLane = 1;
+        obstacles = [];
+        collectibles = [];
+        distance = 0;
+        stars = 0;
+        speed = 5;
+        isGameOver = false;
+        frame = 0;
+        player.isJumping = false;
+        distanceEl.innerText = "0";
+        starsEl.innerText = "0";
+        loop();
+    }
+
+    // رسم خطوط المسارات
+    function drawTracks() {
+        ctx.strokeStyle = "#374151";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([15, 15]);
+        [115, 225].forEach(x => {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, canvas.height);
+            ctx.stroke();
+        });
+        ctx.setLineDash([]);
+    }
+
+    // الحلقة الرئيسية للعبة
+    function loop() {
+        if (isGameOver) {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#fff";
+            ctx.font = "bold 28px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText("انتهت اللعبة!", canvas.width / 2, canvas.height / 2 - 15);
+            ctx.font = "18px Arial";
+            ctx.fillStyle = "#10b981";
+            ctx.fillText("المس الشاشة للعب مجدداً", canvas.width / 2, canvas.height / 2 + 25);
+            return;
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawTracks();
+
+        // زيادة المسافة والسرعة
+        frame++;
+        if (frame % 5 === 0) {
+            distance++;
+            distanceEl.innerText = distance;
+            if (distance % 150 === 0) speed += 0.4;
+        }
+
+        // توليد الحواجز والنجوم
+        if (frame % 55 === 0) {
+            const lane = Math.floor(Math.random() * 3);
+            obstacles.push({ lane: lane, y: -45, size: 44 });
+        }
+        if (frame % 75 === 0) {
+            const lane = Math.floor(Math.random() * 3);
+            collectibles.push({ lane: lane, y: -30, radius: 13 });
+        }
+
+        // رسم وتحريك النجوم
+        for (let i = 0; i < collectibles.length; i++) {
+            let star = collectibles[i];
+            star.y += speed;
+            let starX = lanes[star.lane];
+
+            ctx.fillStyle = "#fbbf24";
+            ctx.beginPath();
+            ctx.arc(starX, star.y, star.radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (star.lane === currentLane && Math.abs(star.y - player.y) < 38) {
+                stars++;
+                starsEl.innerText = stars;
+                collectibles.splice(i, 1);
+                i--;
+                continue;
+            }
+            if (star.y > canvas.height) {
+                collectibles.splice(i, 1);
+                i--;
             }
         }
 
-        function moveLeft() {
-            if (currentLane > 0) currentLane--;
-        }
+        // رسم وتحريك الحواجز
+        for (let i = 0; i < obstacles.length; i++) {
+            let obs = obstacles[i];
+            obs.y += speed;
+            let obsX = lanes[obs.lane] - obs.size / 2;
 
-        function moveRight() {
-            if (currentLane < 2) currentLane++;
-        }
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(obsX, obs.y, obs.size, obs.size);
 
-        function jump() {
-            if (!player.isJumping) {
-                player.isJumping = true;
-                player.jumpSpeed = 13;
+            if (
+                !player.isJumping &&
+                obs.lane === currentLane &&
+                obs.y + obs.size > player.y &&
+                obs.y < player.y + player.height
+            ) {
+                isGameOver = true;
+            }
+
+            if (obs.y > canvas.height) {
+                obstacles.splice(i, 1);
+                i--;
             }
         }
 
-        // --- 5. توليد العوائق والنجوم ---
-        function spawnEntities() {
-            const lane1 = Math.floor(Math.random() * 3);
-            
-            obstacles.push({
-                x: lanes[lane1],
-                y: -50,
-                width: 55,
-                height: 40
-            });
-
-            let availableLanes = [0, 1, 2].filter(l => l !== lane1);
-            const starLane = availableLanes[Math.floor(Math.random() * availableLanes.length)];
-            
-            if (Math.random() > 0.3) {
-                stars.push({
-                    x: lanes[starLane],
-                    y: -50,
-                    radius: 15
-                });
+        // رسم اللاعب وتأثير القفز
+        let drawSize = player.width;
+        if (player.isJumping) {
+            player.jumpTimer--;
+            drawSize = player.width + 14;
+            if (player.jumpTimer <= 0) {
+                player.isJumping = false;
             }
         }
 
-        // --- 6. تحديث منطق اللعبة ---
-        function update() {
-            if (isGameOver) return;
+        const playerX = lanes[currentLane] - drawSize / 2;
+        const playerY = player.baseY - (drawSize - player.width) / 2;
 
-            frameCount++;
-            roadOffset = (roadOffset + gameSpeed) % 40;
+        ctx.fillStyle = player.isJumping ? "#34d399" : player.color;
+        ctx.fillRect(playerX, playerY, drawSize, drawSize);
 
-            if (frameCount % 8 === 0) {
-                score++;
-                scoreBoard.innerText = "المسافة: " + score;
-                if (score % 60 === 0) gameSpeed += 0.4;
-            }
+        requestAnimationFrame(loop);
+    }
 
-            let targetX = lanes[currentLane];
-            player.x += (targetX - player.x) * 0.25;
-
-            if (player.isJumping) {
-                player.jumpHeight += player.jumpSpeed;
-                player.jumpSpeed -= 0.85;
-                if (player.jumpHeight <= 0) {
-                    player.jumpHeight = 0;
-                    player.isJumping = false;
-                }
-            }
-
-            if (frameCount % Math.max(35, Math.floor(65 - gameSpeed * 2)) === 0) {
-                spawnEntities();
-            }
-
-            for (let i = 0; i < obstacles.length; i++) {
-                let obs = obstacles[i];
-                obs.y += gameSpeed;
-
-                let hitX = Math.abs(player.x - obs.x) < 38;
-                let hitY = Math.abs(player.y - obs.y) < 32;
-
-                if (hitX && hitY && player.jumpHeight < 30) {
-                    isGameOver = true;
-                }
-            }
-
-            for (let i = stars.length - 1; i >= 0; i--) {
-                let st = stars[i];
-                st.y += gameSpeed;
-
-                let hitX = Math.abs(player.x - st.x) < 35;
-                let hitY = Math.abs(player.y - st.y) < 35;
-
-                if (hitX && hitY) {
-                    starCount++;
-                    score += 10;
-                    starBoard.innerText = "النجوم: " + starCount + " ⭐️";
-                    scoreBoard.innerText = "المسافة: " + score;
-                    stars.splice(i, 1);
-                }
-            }
-
-            obstacles = obstacles.filter(obs => obs.y < canvas.height + 50);
-            stars = stars.filter(st => st.y < canvas.height + 50);
-        }
-
-        // --- 7. الرسم على الشاشة ---
-        function draw() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // رسم خطوط المسارات المتحركة
-            ctx.strokeStyle = "#2c3a4a";
-            ctx.lineWidth = 4;
-            ctx.setLineDash([20, 20]);
-            ctx.lineDashOffset = -roadOffset;
-
-            for (let i = 1; i < 3; i++) {
-                ctx.beginPath();
+    // بدء التشغيل فوراً
+    loop();
+</script>
+</body>
+</html>
