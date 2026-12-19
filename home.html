@@ -2,312 +2,146 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>السوري</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوريا - مدينة حمص</title>
     <style>
-        * {
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-touch-callout: none;
-        }
-        html, body {
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
             margin: 0;
             padding: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #11181c;
+            text-align: center;
+        }
+        header {
+            background-color: #1e293b;
             color: white;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow: hidden;
-            position: fixed; /* يمنع سحب الشاشة للأسفل في الآيفون */
-            touch-action: none;
+            padding: 30px 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
         }
         .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        /* تصميم علم سوريا باستخدام CSS */
+        .syria-flag {
+            width: 300px;
+            height: 200px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            height: 100%;
-            padding: 15px 10px 25px 10px;
         }
-        .header {
+        .stripe {
+            flex: 1;
+            width: 100%;
+        }
+        .green { background-color: #007A3D; }
+        .white { 
+            background-color: #FFFFFF; 
             display: flex;
+            justify-content: space-evenly;
             align-items: center;
-            gap: 12px;
         }
-        .logo-box {
-            width: 50px;
-            height: 38px;
-            border: 3px solid #10b981;
-            border-radius: 10px;
-            background-color: #1f2937;
+        .black { background-color: #000000; }
+        .star {
+            color: #CE1126;
+            font-size: 38px;
+            line-height: 1;
+        }
+        /* تنسيق قسم حمص */
+        .homs-section {
+            margin-top: 30px;
+            text-align: right;
+            line-height: 1.8;
+        }
+        .homs-section h2 {
+            color: #007A3D;
+            border-bottom: 2px solid #CE1126;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        .landmarks {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
-        .title {
-            font-size: 28px;
-            font-weight: bold;
-            color: #10b981;
+        .card {
+            flex: 1;
+            min-width: 200px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 4px solid #007A3D;
         }
-        .stats-bar {
-            background-color: #1f2937;
-            padding: 8px 25px;
-            border-radius: 25px;
-            font-size: 18px;
-            font-weight: bold;
-            display: flex;
-            gap: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        .card h3 {
+            margin-top: 0;
+            color: #1e293b;
         }
-        canvas {
-            background-color: #24303c;
-            border: 3px solid #10b981;
-            border-radius: 14px;
-            width: 92vw;
-            max-width: 380px;
-            height: 65vh;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-        }
-        .instructions {
-            font-size: 14px;
-            color: #9ca3af;
-            text-align: center;
+        footer {
+            margin-top: 40px;
+            padding: 15px;
+            background-color: #1e293b;
+            color: #cbd5e1;
+            font-size: 0.9em;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="header">
-        <div class="title">السوري</div>
-        <div class="logo-box">🏃</div>
+    <header>
+        <h1>الجمهورية العربية السورية</h1>
+        <p>تاريخ عريق وحضارة متجددة</p>
+    </header>
+
+    <div class="container">
+        <h2>العلم السوري</h2>
+        <!-- رسم العلم -->
+        <div class="syria-flag">
+            <div class="stripe green"></div>
+            <div class="stripe white">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+            </div>
+            <div class="stripe black"></div>
+        </div>
+
+        <div class="homs-section">
+            <h2>مدينة حمص (عاصمة الثورة وابنة الوليد)</h2>
+            <p>
+                تقع مدينة <strong>حمص</strong> في وسط سوريا على الضفة الشرقية لنهر العاصي، وتُعد ثالث أكبر المدن السورية. تشتهر بموقعها الجغرافي الاستراتيجي الذي يربط شمال البلاد بجنوبها، وبأهلها المعروفين بالكرم وخفة الظل.
+            </p>
+
+            <div class="landmarks">
+                <div class="card">
+                    <h3>قلعة الحصن</h3>
+                    <p>واحدة من أهم وأجمل القلاع التاريخية المحفوظة في العالم، وتقع في ريف حمص الغربي.</p>
+                </div>
+                <div class="card">
+                    <h3>جامع خالد بن الوليد</h3>
+                    <p>معلم إسلامي وتاريخي بارز يضم ضريح الصحابي الجليل سيف الله المسلول.</p>
+                </div>
+                <div class="card">
+                    <h3>نهر العاصي</h3>
+                    <p>شريان الحياة الذي يمر بالمدينة ويروي بساتينها وأراضيها الزراعية الخصبة.</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="stats-bar">
-        <div>المسافة: <span id="distance">0</span></div>
-        <div>النجوم: <span id="stars">0</span> ⭐</div>
-    </div>
+    <footer>
+        تم التصميم بواسطة البرمجة البسيطة (HTML & CSS) &copy; 2026
+    </footer>
 
-    <canvas id="gameCanvas" width="340" height="500"></canvas>
-
-    <div class="instructions">
-        اسحب يمين، يسار، أو للأعلى للقفز
-    </div>
-</div>
-
-<script>
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
-    const distanceEl = document.getElementById("distance");
-    const starsEl = document.getElementById("stars");
-
-    // إحداثيات المسارات الثلاثة (تم تصحيحها)
-    const lanes =;
-    let currentLane = 1;
-
-    // بيانات اللاعب
-    const player = {
-        width: 40,
-        height: 40,
-        baseY: 420,
-        y: 420,
-        isJumping: false,
-        jumpTimer: 0,
-        color: "#10b981"
-    };
-
-    let obstacles = [];
-    let collectibles = [];
-    let distance = 0;
-    let stars = 0;
-    let speed = 5;
-    let isGameOver = false;
-    let frame = 0;
-
-    // دوال الحركة
-    function moveLeft() {
-        if (currentLane > 0) currentLane--;
-    }
-    function moveRight() {
-        if (currentLane < 2) currentLane++;
-    }
-    function jump() {
-        if (!player.isJumping) {
-            player.isJumping = true;
-            player.jumpTimer = 32;
-        }
-    }
-
-    // التحكم باللمس للهواتف (آيفون وأندرويد)
-    let touchStartX = 0;
-    let touchStartY = 0;
-
-    document.addEventListener("touchstart", (e) => {
-        if (isGameOver) {
-            resetGame();
-            return;
-        }
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-    }, { passive: false });
-
-    document.addEventListener("touchend", (e) => {
-        if (isGameOver) return;
-        let touchEndX = e.changedTouches[0].clientX;
-        let touchEndY = e.changedTouches[0].clientY;
-
-        let diffX = touchEndX - touchStartX;
-        let diffY = touchEndY - touchStartY;
-
-        // التأكد أن الحركة سحب وليست لمسة عادية
-        if (Math.abs(diffX) > 25 || Math.abs(diffY) > 25) {
-            if (Math.abs(diffX) > Math.abs(diffY)) {
-                if (diffX > 0) moveRight();
-                else moveLeft();
-            } else {
-                if (diffY < 0) jump();
-            }
-        }
-    }, { passive: false });
-
-    // إعادة التشغيل
-    function resetGame() {
-        currentLane = 1;
-        obstacles = [];
-        collectibles = [];
-        distance = 0;
-        stars = 0;
-        speed = 5;
-        isGameOver = false;
-        frame = 0;
-        player.isJumping = false;
-        distanceEl.innerText = "0";
-        starsEl.innerText = "0";
-        loop();
-    }
-
-    // رسم خطوط المسارات
-    function drawTracks() {
-        ctx.strokeStyle = "#374151";
-        ctx.lineWidth = 3;
-        ctx.setLineDash([15, 15]);
-        [115, 225].forEach(x => {
-            ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x, canvas.height);
-            ctx.stroke();
-        });
-        ctx.setLineDash([]);
-    }
-
-    // الحلقة الرئيسية للعبة
-    function loop() {
-        if (isGameOver) {
-            ctx.fillStyle = "rgba(0, 0, 0, 0.78)";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = "#fff";
-            ctx.font = "bold 28px Arial";
-            ctx.textAlign = "center";
-            ctx.fillText("انتهت اللعبة!", canvas.width / 2, canvas.height / 2 - 15);
-            ctx.font = "18px Arial";
-            ctx.fillStyle = "#10b981";
-            ctx.fillText("المس الشاشة للعب مجدداً", canvas.width / 2, canvas.height / 2 + 25);
-            return;
-        }
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        drawTracks();
-
-        // زيادة المسافة والسرعة
-        frame++;
-        if (frame % 5 === 0) {
-            distance++;
-            distanceEl.innerText = distance;
-            if (distance % 150 === 0) speed += 0.4;
-        }
-
-        // توليد الحواجز والنجوم
-        if (frame % 55 === 0) {
-            const lane = Math.floor(Math.random() * 3);
-            obstacles.push({ lane: lane, y: -45, size: 44 });
-        }
-        if (frame % 75 === 0) {
-            const lane = Math.floor(Math.random() * 3);
-            collectibles.push({ lane: lane, y: -30, radius: 13 });
-        }
-
-        // رسم وتحريك النجوم
-        for (let i = 0; i < collectibles.length; i++) {
-            let star = collectibles[i];
-            star.y += speed;
-            let starX = lanes[star.lane];
-
-            ctx.fillStyle = "#fbbf24";
-            ctx.beginPath();
-            ctx.arc(starX, star.y, star.radius, 0, Math.PI * 2);
-            ctx.fill();
-
-            if (star.lane === currentLane && Math.abs(star.y - player.y) < 38) {
-                stars++;
-                starsEl.innerText = stars;
-                collectibles.splice(i, 1);
-                i--;
-                continue;
-            }
-            if (star.y > canvas.height) {
-                collectibles.splice(i, 1);
-                i--;
-            }
-        }
-
-        // رسم وتحريك الحواجز
-        for (let i = 0; i < obstacles.length; i++) {
-            let obs = obstacles[i];
-            obs.y += speed;
-            let obsX = lanes[obs.lane] - obs.size / 2;
-
-            ctx.fillStyle = "#ef4444";
-            ctx.fillRect(obsX, obs.y, obs.size, obs.size);
-
-            if (
-                !player.isJumping &&
-                obs.lane === currentLane &&
-                obs.y + obs.size > player.y &&
-                obs.y < player.y + player.height
-            ) {
-                isGameOver = true;
-            }
-
-            if (obs.y > canvas.height) {
-                obstacles.splice(i, 1);
-                i--;
-            }
-        }
-
-        // رسم اللاعب وتأثير القفز
-        let drawSize = player.width;
-        if (player.isJumping) {
-            player.jumpTimer--;
-            drawSize = player.width + 14;
-            if (player.jumpTimer <= 0) {
-                player.isJumping = false;
-            }
-        }
-
-        const playerX = lanes[currentLane] - drawSize / 2;
-        const playerY = player.baseY - (drawSize - player.width) / 2;
-
-        ctx.fillStyle = player.isJumping ? "#34d399" : player.color;
-        ctx.fillRect(playerX, playerY, drawSize, drawSize);
-
-        requestAnimationFrame(loop);
-    }
-
-    // بدء التشغيل فوراً
-    loop();
-</script>
 </body>
 </html>
