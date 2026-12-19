@@ -17,29 +17,36 @@
   }
   .header {
     display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 2px solid rgba(212, 175, 55, 0.35); padding-bottom: 2vh;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.35); padding-bottom: 1.5vh;
   }
   .title { font-family: 'Amiri', serif; font-size: 4vw; color: #f3d06b; text-shadow: 0 2px 15px rgba(212,175,55,0.4); }
-  .city-badge { font-size: 2vw; color: #d4af37; background: rgba(212, 175, 55, 0.1); padding: 0.5vh 2vw; border-radius: 50px; border: 1px solid rgba(212, 175, 55, 0.4); }
-  .dates { font-size: 1.9vw; text-align: left; color: #e6d5a7; line-height: 1.4; }
+  .city-badge { font-size: 2vw; color: #d4af37; background: rgba(212, 175, 55, 0.1); padding: 0.5vh 2.2vw; border-radius: 50px; border: 1px solid rgba(212, 175, 55, 0.4); font-weight: 700; }
+  .dates { font-size: 1.8vw; text-align: left; color: #e6d5a7; line-height: 1.4; }
   .clock-box { text-align: center; margin: auto 0; }
+  .clock-wrap { display: flex; justify-content: center; align-items: baseline; gap: 1.5vw; direction: ltr; }
   .clock {
-    font-size: 11.5vw; font-weight: 800; color: #f5d77f;
-    text-shadow: 0 0 35px rgba(212, 175, 55, 0.45); line-height: 1; direction: ltr;
+    font-size: 11vw; font-weight: 800; color: #f5d77f;
+    text-shadow: 0 0 35px rgba(212, 175, 55, 0.45); line-height: 1;
   }
-  .prayers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2vw; margin: 2vh 0; }
+  .ampm { font-size: 3vw; color: #d4af37; font-weight: 700; }
+  .next-prayer {
+    margin-top: 1.5vh; font-size: 2vw; color: #fce9b5;
+    background: rgba(212, 175, 55, 0.12); display: inline-block;
+    padding: 0.6vh 2.5vw; border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.35);
+  }
+  .prayers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2vw; margin: 1.5vh 0; }
   .prayer-card {
     background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(15, 15, 15, 0.85) 100%);
-    border: 2px solid #d4af37; border-radius: 20px; padding: 2.5vh 1vw; text-align: center;
+    border: 2px solid #d4af37; border-radius: 20px; padding: 2vh 1vw; text-align: center;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
   }
-  .prayer-name { font-size: 2.2vw; color: #d4af37; margin-bottom: 1vh; font-weight: 700; }
-  .prayer-time { font-size: 3.1vw; font-weight: 800; color: #ffffff; direction: ltr; }
+  .prayer-name { font-size: 2.1vw; color: #d4af37; margin-bottom: 0.8vh; font-weight: 700; }
+  .prayer-time { font-size: 2.8vw; font-weight: 800; color: #ffffff; }
   .azkar-box {
     background: linear-gradient(90deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.2) 50%, rgba(212,175,55,0.08) 100%);
     border-top: 2px solid #d4af37; border-bottom: 2px solid #d4af37;
-    padding: 2.2vh 3vw; border-radius: 12px; text-align: center;
-    font-family: 'Amiri', serif; font-size: 2.7vw; color: #fce9b5;
+    padding: 2vh 3vw; border-radius: 12px; text-align: center;
+    font-family: 'Amiri', serif; font-size: 2.6vw; color: #fce9b5;
   }
 </style>
 </head>
@@ -54,7 +61,11 @@
   </div>
 
   <div class="clock-box">
-    <div class="clock" id="clock">00:00:00</div>
+    <div class="clock-wrap">
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="ampm" id="ampm">ص</div>
+    </div>
+    <div class="next-prayer" id="next-prayer">جاري حساب الصلاة القادمة...</div>
   </div>
 
   <div class="prayers">
@@ -68,22 +79,64 @@
   <div class="azkar-box" id="zekr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
 
 <script>
+  let prayerTimings = null;
+
+  function to12Hour(time24) {
+    let [h, m] = time24.split(':').map(Number);
+    let suffix = h >= 12 ? 'م' : 'ص';
+    h = h % 12 || 12;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${suffix}`;
+  }
+
   function updateClock() {
     const now = new Date();
-    document.getElementById('clock').textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+    const ampm = h >= 12 ? 'م' : 'ص';
+    h = h % 12 || 12;
+    document.getElementById('clock').textContent = `${String(h).padStart(2, '0')}:${m}:${s}`;
+    document.getElementById('ampm').textContent = ampm;
     document.getElementById('greg-date').textContent = now.toLocaleDateString('ar-SY', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+    if (prayerTimings) updateNextPrayer(now);
   }
-  setInterval(updateClock, 1000); updateClock();
+
+  function updateNextPrayer(now) {
+    const list = [
+      { name: 'الفجر', time: prayerTimings.Fajr },
+      { name: 'الظهر', time: prayerTimings.Dhuhr },
+      { name: 'العصر', time: prayerTimings.Asr },
+      { name: 'المغرب', time: prayerTimings.Maghrib },
+      { name: 'العشاء', time: prayerTimings.Isha }
+    ];
+    let next = null, minDiff = Infinity;
+    for (let p of list) {
+      let [ph, pm] = p.time.split(':').map(Number);
+      let pDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), ph, pm, 0);
+      if (pDate <= now) pDate.setDate(pDate.getDate() + 1);
+      let diff = pDate - now;
+      if (diff < minDiff) { minDiff = diff; next = p; }
+    }
+    const hrs = Math.floor(minDiff / 3600000);
+    const mins = Math.floor((minDiff % 3600000) / 60000);
+    const secs = Math.floor((minDiff % 60000) / 1000);
+    document.getElementById('next-prayer').textContent = `المتبقي لصلاة ${next.name}: ${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
 
   fetch('https://aladhan.com')
     .then(res => res.json())
     .then(data => {
-      const t = data.data.timings;
+      prayerTimings = data.data.timings;
       ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].forEach(p => {
-        document.getElementById(p).textContent = t[p];
+        document.getElementById(p).textContent = to12Hour(prayerTimings[p]);
       });
       const h = data.data.date.hijri;
       document.getElementById('hijri-date').textContent = `${h.day} ${h.month.ar} ${h.year} هـ`;
+      updateClock();
     });
 
   const azkar = [
@@ -91,7 +144,10 @@
     "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
     "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
     "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
-    "اسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ"
+    "اسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
+    "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+    "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ"
   ];
   let idx = 0;
   setInterval(() => {
