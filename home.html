@@ -6,103 +6,43 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="مواقيت حمص">
-<meta name="theme-color" content="#050505">
 <title>الشاشة الإسلامية - حمص</title>
-
 <link id="app-icon" rel="icon" type="image/svg+xml">
 <link id="apple-icon" rel="apple-touch-icon">
-
 <style>
   @import url('https://googleapis.com');
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    width: 100vw; height: 100vh; overflow: hidden;
-    background: radial-gradient(circle at center, #1c1915 0%, #050505 100%);
-    color: #fff; font-family: 'Cairo', sans-serif;
-    display: flex; flex-direction: column; justify-content: space-between;
-    padding: 3vh 4vw; border: 6px solid #d4af37;
-    box-shadow: inset 0 0 60px rgba(212, 175, 55, 0.15);
-  }
-  .header {
-    display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 2px solid rgba(212, 175, 55, 0.35); padding-bottom: 1.5vh;
-  }
+  body { width: 100vw; height: 100vh; overflow: hidden; background: radial-gradient(circle at center, #1c1915 0%, #050505 100%); color: #fff; font-family: 'Cairo', sans-serif; display: flex; flex-direction: column; justify-content: space-between; padding: 3vh 4vw; border: 6px solid #d4af37; box-shadow: inset 0 0 60px rgba(212, 175, 55, 0.15); }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(212, 175, 55, 0.35); padding-bottom: 1.5vh; }
   .title { font-family: 'Amiri', serif; font-size: 4vw; color: #f3d06b; text-shadow: 0 2px 15px rgba(212,175,55,0.4); }
   .city-badge { font-size: 2vw; color: #d4af37; background: rgba(212, 175, 55, 0.1); padding: 0.5vh 2.2vw; border-radius: 50px; border: 1px solid rgba(212, 175, 55, 0.4); font-weight: 700; }
   .dates { font-size: 1.8vw; text-align: left; color: #e6d5a7; line-height: 1.4; }
-
-  .owner-name-wrap {
-    text-align: center;
-    margin-top: 3.5vh;
-    margin-bottom: 1vh;
-  }
-  .shiny-gold-name {
-    font-family: 'Amiri', serif;
-    font-size: clamp(24px, 4.5vw, 65px);
-    font-weight: 700;
-    display: inline-block;
-    background: linear-gradient(90deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
-    background-size: 200% auto;
-    color: transparent;
-    -webkit-background-clip: text;
-    background-clip: text;
-    filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.55));
-    animation: shine 3.5s linear infinite;
-  }
-  @keyframes shine {
-    to { background-position: 200% center; }
-  }
-
+  .owner-name-wrap { text-align: center; margin-top: 3.5vh; margin-bottom: 1vh; }
+  .shiny-gold-name { font-family: 'Amiri', serif; font-size: clamp(24px, 4.5vw, 65px); font-weight: 700; display: inline-block; background: linear-gradient(90deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%); background-size: 200% auto; color: transparent; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.55)); animation: shine 3.5s linear infinite; }
+  @keyframes shine { to { background-position: 200% center; } }
   .clock-box { text-align: center; margin: auto 0; }
   .clock-wrap { display: flex; justify-content: center; align-items: baseline; gap: 1.5vw; direction: ltr; }
-  .clock {
-    font-size: 11vw; font-weight: 800; color: #f5d77f;
-    text-shadow: 0 0 35px rgba(212, 175, 55, 0.45); line-height: 1;
-  }
+  .clock { font-size: 11vw; font-weight: 800; color: #f5d77f; text-shadow: 0 0 35px rgba(212, 175, 55, 0.45); line-height: 1; }
   .ampm { font-size: 3vw; color: #d4af37; font-weight: 700; }
-  .next-prayer {
-    margin-top: 1.5vh; font-size: 2vw; color: #fce9b5;
-    background: rgba(212, 175, 55, 0.12); display: inline-block;
-    padding: 0.6vh 2.5vw; border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.35);
-  }
+  .next-prayer { margin-top: 1.5vh; font-size: 2vw; color: #fce9b5; background: rgba(212, 175, 55, 0.12); display: inline-block; padding: 0.6vh 2.5vw; border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.35); }
   .prayers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2vw; margin: 1.5vh 0; }
-  .prayer-card {
-    background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(15, 15, 15, 0.85) 100%);
-    border: 2px solid #d4af37; border-radius: 20px; padding: 2vh 1vw; text-align: center;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
-  }
+  .prayer-card { background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(15, 15, 15, 0.85) 100%); border: 2px solid #d4af37; border-radius: 20px; padding: 2vh 1vw; text-align: center; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6); }
   .prayer-name { font-size: 2.1vw; color: #d4af37; margin-bottom: 0.8vh; font-weight: 700; }
   .prayer-time { font-size: 2.8vw; font-weight: 800; color: #ffffff; }
-  .azkar-box {
-    background: linear-gradient(90deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.2) 50%, rgba(212,175,55,0.08) 100%);
-    border-top: 2px solid #d4af37; border-bottom: 2px solid #d4af37;
-    padding: 2vh 3vw; border-radius: 12px; text-align: center;
-    font-family: 'Amiri', serif; font-size: 2.6vw; color: #fce9b5;
-  }
+  .azkar-box { background: linear-gradient(90deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.2) 50%, rgba(212,175,55,0.08) 100%); border-top: 2px solid #d4af37; border-bottom: 2px solid #d4af37; padding: 2vh 3vw; border-radius: 12px; text-align: center; font-family: 'Amiri', serif; font-size: 2.6vw; color: #fce9b5; }
 </style>
 </head>
 <body>
   <div class="header">
     <div class="title">﷽</div>
     <div class="city-badge">توقيت مدينة حمص</div>
-    <div class="dates">
-      <div id="hijri-date"></div>
-      <div id="greg-date"></div>
-    </div>
+    <div class="dates"><div id="hijri-date"></div><div id="greg-date"></div></div>
   </div>
-
-  <div class="owner-name-wrap">
-    <div class="shiny-gold-name">( عبد الرحمن مصطفى عباس الكن )</div>
-  </div>
-
+  <div class="owner-name-wrap"><div class="shiny-gold-name">( عبد الرحمن مصطفى عباس الكن )</div></div>
   <div class="clock-box">
-    <div class="clock-wrap">
-      <div class="clock" id="clock">00:00:00</div>
-      <div class="ampm" id="ampm">ص</div>
-    </div>
+    <div class="clock-wrap"><div class="clock" id="clock">00:00:00</div><div class="ampm" id="ampm">ص</div></div>
     <div class="next-prayer" id="next-prayer"></div>
   </div>
-
   <div class="prayers">
     <div class="prayer-card"><div class="prayer-name">الفجر</div><div class="prayer-time" id="Fajr">--:--</div></div>
     <div class="prayer-card"><div class="prayer-name">الظهر</div><div class="prayer-time" id="Dhuhr">--:--</div></div>
@@ -110,112 +50,19 @@
     <div class="prayer-card"><div class="prayer-name">المغرب</div><div class="prayer-time" id="Maghrib">--:--</div></div>
     <div class="prayer-card"><div class="prayer-name">العشاء</div><div class="prayer-time" id="Isha">--:--</div></div>
   </div>
-
   <div class="azkar-box" id="zekr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
-
 <script>
-  (function generateKhaledMosqueIcon() {
-    const svgIcon = `<svg xmlns="http://w3.org" viewBox="0 0 512 512">
-      <defs>
-        <radialGradient id="bg" cx="50%" cy="40%" r="60%">
-          <stop offset="0%" stop-color="#262018"/>
-          <stop offset="100%" stop-color="#070707"/>
-        </radialGradient>
-        <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fcf6ba"/>
-          <stop offset="50%" stop-color="#d4af37"/>
-          <stop offset="100%" stop-color="#996515"/>
-        </linearGradient>
-      </defs>
-      <rect width="512" height="512" rx="110" fill="url(#bg)"/>
-      <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="url(#gold)" stroke-width="10"/>
-      <path d="M275 68c-44 0-80 36-80 80s36 80 80 80c17 0 33-5 46-14-24 6-50-7-58-31-9-26 5-55 31-64 7-2 14-3 21-3-11-30-24-48-40-48z" fill="url(#gold)"/>
-      <rect x="92" y="185" width="26" height="235" fill="url(#gold)"/>
-      <polygon points="88,185 122,185 105,130" fill="url(#gold)"/>
-      <rect x="85" y="235" width="40" height="8" rx="4" fill="#fcf6ba"/>
-      <rect x="85" y="295" width="40" height="8" rx="4" fill="#fcf6ba"/>
-      <rect x="394" y="185" width="26" height="235" fill="url(#gold)"/>
-      <polygon points="390,185 424,185 407,130" fill="url(#gold)"/>
-      <rect x="387" y="235" width="40" height="8" rx="4" fill="#fcf6ba"/>
-      <rect x="387" y="295" width="40" height="8" rx="4" fill="#fcf6ba"/>
-      <path d="M180 310 C180 225, 332 225, 332 310 Z" fill="url(#gold)"/>
-      <path d="M130 330 C130 275, 195 275, 195 330 Z" fill="url(#gold)" opacity="0.9"/>
-      <path d="M317 330 C317 275, 382 275, 382 330 Z" fill="url(#gold)" opacity="0.9"/>
-      <rect x="125" y="328" width="262" height="92" rx="6" fill="url(#gold)"/>
-      <path d="M232 420 V368 a24 24 0 0 1 48 0 V420 Z" fill="#12100d"/>
-      <path d="M162 420 V378 a16 16 0 0 1 32 0 V420 Z" fill="#12100d"/>
-      <path d="M318 420 V378 a16 16 0 0 1 32 0 V420 Z" fill="#12100d"/>
-      <rect x="75" y="420" width="362" height="14" rx="7" fill="#fcf6ba"/>
-    </svg>`;
-
-    const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
-    document.getElementById('app-icon').href = svgUrl;
-
-    const img = new Image();
-    img.onload = function() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      document.getElementById('apple-icon').href = canvas.toDataURL('image/png');
-    };
-    img.src = svgUrl;
-  })();
-
-  function calcHomsPrayers(date) {
-    const lat = 34.7324, lng = 36.7137, tz = 3;
-    const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
-    const jd = Math.floor(date.getTime() / 86400000) + 2440587.5;
-    const d = jd - 2451545.0;
-    const g = (357.529 + 0.98560028 * d) % 360;
-    const q = (280.459 + 0.98564736 * d) % 360;
-    const L = (q + 1.915 * Math.sin(rad(g)) + 0.020 * Math.sin(rad(2 * g))) % 360;
-    const e = 23.439 - 0.00000036 * d;
-    const decl = deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(L))));
-    const ra = deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(L)), Math.cos(rad(L)))) / 15;
-    const eqTime = (q / 15 - ((ra + 24) % 24));
-    const noon = 12 + tz - lng / 15 - eqTime;
-
-    function timeForAngle(angle, isAfter) {
-      const cosH = (Math.sin(rad(angle)) - Math.sin(rad(lat)) * Math.sin(rad(decl))) / (Math.cos(rad(lat)) * Math.cos(rad(decl)));
-      const H = deg(Math.acos(Math.max(-1, Math.min(1, cosH)))) / 15;
-      return noon + (isAfter ? H : -H);
-    }
-
-    const asrAngle = deg(Math.atan(1 / (1 + Math.tan(rad(Math.abs(lat - decl))))));
-    const raw = {
-      Fajr: timeForAngle(-18.5, false),
-      Dhuhr: noon + 0.03,
-      Asr: timeForAngle(asrAngle, true),
-      Maghrib: timeForAngle(-0.833, true),
-      Isha: timeForAngle(-17.5, true)
-    };
-
-    const res = {};
-    for (let k in raw) {
-      let t = (raw[k] + 24) % 24;
-      let h = Math.floor(t);
-      let m = Math.round((t - h) * 60);
-      if (m === 60) { h = (h + 1) % 24; m = 0; }
-      res[k] = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-    }
-    return res;
-  }
-
-  function to12Hour(time24) {
-    let [h, m] = time24.split(':').map(Number);
-    let suffix = h >= 12 ? 'م' : 'ص';
-    h = h % 12 || 12;
-    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${suffix}`;
-  }
-
-  function updateAll() {
-    const now = new Date();
-    let h = now.getHours();
-    const m = String(now.getMinutes()).padStart(2, '0');
-    const s = String(now.getSeconds()).padStart(2, '0');
-    const ampm = h >= 12 ? 'م' : 'ص';
-    h = h % 12 || 12;
-    document.getElementById('clock').textContent = `${String(h).padStart(2, '0')}:${m}:${s}`;
-    document.getElementById('ampm').textContent = ampm;
+  const svgIcon = `<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#12100d"/><rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#d4af37" stroke-width="12"/><path d="M275 68c-44 0-80 36-80 80s36 80 80 80c17 0 33-5 46-14-24 6-50-7-58-31-9-26 5-55 31-64 7-2 14-3 21-3-11-30-24-48-40-48z" fill="#f3d06b"/><rect x="92" y="185" width="26" height="235" fill="#d4af37"/><polygon points="88,185 122,185 105,130" fill="#f3d06b"/><rect x="394" y="185" width="26" height="235" fill="#d4af37"/><polygon points="390,185 424,185 407,130" fill="#f3d06b"/><path d="M180 310 C180 225, 332 225, 332 310 Z" fill="#f3d06b"/><path d="M130 330 C130 275, 195 275, 195 330 Z" fill="#d4af37"/><path d="M317 330 C317 275, 382 275, 382 330 Z" fill="#d4af37"/><rect x="125" y="328" width="262" height="92" rx="6" fill="#d4af37"/><rect x="75" y="420" width="362" height="14" rx="7" fill="#fcf6ba"/></svg>`;
+  const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+  document.getElementById('app-icon').href = svgUrl;
+  const img = new Image();
+  img.onload = () => { const c = document.createElement('canvas'); c.width = 512; c.height = 512; c.getContext('2d').drawImage(img, 0, 0); document.getElementById('apple-icon').href = c.toDataURL('image/png'); };
+  img.src = svgUrl;
+  function calcHomsPrayers(d0){const lat=34.7324,lng=36.7137,tz=3,rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,jd=Math.floor(d0.getTime()/86400000)+2440587.5,d=jd-2451545,g=(357.529+0.98560028*d)%360,q=(280.459+0.98564736*d)%360,L=(q+1.915*Math.sin(rad(g))+0.02*Math.sin(rad(2*g)))%360,e=23.439-0.00000036*d,decl=deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),ra=deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15,eq=q/15-((ra+24)%24),noon=12+tz-lng/15-eq,tA=(a,af)=>noon+(af?1:-1)*(deg(Math.acos(Math.max(-1,Math.min(1,(Math.sin(rad(a))-Math.sin(rad(lat))*Math.sin(rad(decl)))/(Math.cos(rad(lat))*Math.cos(rad(decl)))))))/15),asr=deg(Math.atan(1/(1+Math.tan(rad(Math.abs(lat-decl)))))),raw={Fajr:tA(-18.5,0),Dhuhr:noon+0.03,Asr:tA(asr,1),Maghrib:tA(-0.833,1),Isha:tA(-17.5,1)},res={};for(let k in raw){let t=(raw[k]+24)%24,h=Math.floor(t),m=Math.round((t-h)*60);if(m===60){h=(h+1)%24;m=0}res[k]=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`}return res}
+  function to12(t){let[h,m]=t.split(':').map(Number),s=h>=12?'م':'ص';h=h%12||12;return`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} ${s}`}
+  function updateAll(){const n=new Date();let h=n.getHours(),m=String(n.getMinutes()).padStart(2,'0'),s=String(n.getSeconds()).padStart(2,'0'),ap=h>=12?'م':'ص';h=h%12||12;document.getElementById('clock').textContent=`${String(h).padStart(2,'0')}:${m}:${s}`;document.getElementById('ampm').textContent=ap;document.getElementById('greg-date').textContent=n.toLocaleDateString('ar-SY',{weekday:'long',year:'numeric',month:'long',day:'numeric'});try{document.getElementById('hijri-date').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(n)}catch(e){}const pT=calcHomsPrayers(n);['Fajr','Dhuhr','Asr','Maghrib','Isha'].forEach(p=>document.getElementById(p).textContent=to12(pT[p]));const lst=[{name:'الفجر',time:pT.Fajr},{name:'الظهر',time:pT.Dhuhr},{name:'العصر',time:pT.Asr},{name:'المغرب',time:pT.Maghrib},{name:'العشاء',time:pT.Isha}];let nx=null,md=Infinity;for(let p of lst){let[ph,pm]=p.time.split(':').map(Number),pD=new Date(n.getFullYear(),n.getMonth(),n.getDate(),ph,pm,0);if(pD<=n)pD.setDate(pD.getDate()+1);let df=pD-n;if(df<md){md=df;nx=p}}document.getElementById('next-prayer').textContent=`المتبقي لصلاة ${nx.name}: ${String(Math.floor(md/3600000)).padStart(2,'0')}:${String(Math.floor((md%3600000)/60000)).padStart(2,'0')}:${String(Math.floor((md%60000)/1000)).padStart(2,'0')}`}
+  setInterval(updateAll,1000);updateAll();
+  const az=["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ","أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ","لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ","اسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ"];let ix=0;setInterval(()=>{ix=(ix+1)%az.length;document.getElementById('zekr').textContent=az[ix]},30000);
+</script>
+</body>
+</html>
