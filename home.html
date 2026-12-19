@@ -55,7 +55,7 @@
     <div class="title">﷽</div>
     <div class="city-badge">توقيت مدينة حمص</div>
     <div class="dates">
-      <div id="hijri-date">جاري تحميل التاريخ...</div>
+      <div id="hijri-date"></div>
       <div id="greg-date"></div>
     </div>
   </div>
@@ -65,7 +65,7 @@
       <div class="clock" id="clock">00:00:00</div>
       <div class="ampm" id="ampm">ص</div>
     </div>
-    <div class="next-prayer" id="next-prayer">جاري حساب الصلاة القادمة...</div>
+    <div class="next-prayer" id="next-prayer"></div>
   </div>
 
   <div class="prayers">
@@ -79,7 +79,46 @@
   <div class="azkar-box" id="zekr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
 
 <script>
-  let prayerTimings = null;
+  // حساب مواقيت الصلاة فلكياً لمدينة حمص (خط عرض 34.7324، خط طول 36.7137، توقيت +3)
+  function calcHomsPrayers(date) {
+    const lat = 34.7324, lng = 36.7137, tz = 3;
+    const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+    const jd = Math.floor(date.getTime() / 86400000) + 2440587.5;
+    const d = jd - 2451545.0;
+    const g = (357.529 + 0.98560028 * d) % 360;
+    const q = (280.459 + 0.98564736 * d) % 360;
+    const L = (q + 1.915 * Math.sin(rad(g)) + 0.020 * Math.sin(rad(2 * g))) % 360;
+    const e = 23.439 - 0.00000036 * d;
+    const decl = deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(L))));
+    const ra = deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(L)), Math.cos(rad(L)))) / 15;
+    const eqTime = (q / 15 - ((ra + 24) % 24));
+    const noon = 12 + tz - lng / 15 - eqTime;
+
+    function timeForAngle(angle, isAfter) {
+      const cosH = (Math.sin(rad(angle)) - Math.sin(rad(lat)) * Math.sin(rad(decl))) / (Math.cos(rad(lat)) * Math.cos(rad(decl)));
+      const H = deg(Math.acos(Math.max(-1, Math.min(1, cosH)))) / 15;
+      return noon + (isAfter ? H : -H);
+    }
+
+    const asrAngle = deg(Math.atan(1 / (1 + Math.tan(rad(Math.abs(lat - decl))))));
+    const raw = {
+      Fajr: timeForAngle(-18.5, false),
+      Dhuhr: noon + 0.03,
+      Asr: timeForAngle(asrAngle, true),
+      Maghrib: timeForAngle(-0.833, true),
+      Isha: timeForAngle(-17.5, true)
+    };
+
+    const res = {};
+    for (let k in raw) {
+      let t = (raw[k] + 24) % 24;
+      let h = Math.floor(t);
+      let m = Math.round((t - h) * 60);
+      if (m === 60) { h = (h + 1) % 24; m = 0; }
+      res[k] = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+    return res;
+  }
 
   function to12Hour(time24) {
     let [h, m] = time24.split(':').map(Number);
@@ -88,7 +127,7 @@
     return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${suffix}`;
   }
 
-  function updateClock() {
+  function updateAll() {
     const now = new Date();
     let h = now.getHours();
     const m = String(now.getMinutes()).padStart(2, '0');
@@ -97,18 +136,23 @@
     h = h % 12 || 12;
     document.getElementById('clock').textContent = `${String(h).padStart(2, '0')}:${m}:${s}`;
     document.getElementById('ampm').textContent = ampm;
+
     document.getElementById('greg-date').textContent = now.toLocaleDateString('ar-SY', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    try {
+      document.getElementById('hijri-date').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+    } catch(e) { document.getElementById('hijri-date').textContent = ''; }
 
-    if (prayerTimings) updateNextPrayer(now);
-  }
+    const pTimes = calcHomsPrayers(now);
+    ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].forEach(p => {
+      document.getElementById(p).textContent = to12Hour(pTimes[p]);
+    });
 
-  function updateNextPrayer(now) {
     const list = [
-      { name: 'الفجر', time: prayerTimings.Fajr },
-      { name: 'الظهر', time: prayerTimings.Dhuhr },
-      { name: 'العصر', time: prayerTimings.Asr },
-      { name: 'المغرب', time: prayerTimings.Maghrib },
-      { name: 'العشاء', time: prayerTimings.Isha }
+      { name: 'الفجر', time: pTimes.Fajr },
+      { name: 'الظهر', time: pTimes.Dhuhr },
+      { name: 'العصر', time: pTimes.Asr },
+      { name: 'المغرب', time: pTimes.Maghrib },
+      { name: 'العشاء', time: pTimes.Isha }
     ];
     let next = null, minDiff = Infinity;
     for (let p of list) {
@@ -124,20 +168,8 @@
     document.getElementById('next-prayer').textContent = `المتبقي لصلاة ${next.name}: ${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
   }
 
-  setInterval(updateClock, 1000);
-  updateClock();
-
-  fetch('https://aladhan.com')
-    .then(res => res.json())
-    .then(data => {
-      prayerTimings = data.data.timings;
-      ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].forEach(p => {
-        document.getElementById(p).textContent = to12Hour(prayerTimings[p]);
-      });
-      const h = data.data.date.hijri;
-      document.getElementById('hijri-date').textContent = `${h.day} ${h.month.ar} ${h.year} هـ`;
-      updateClock();
-    });
+  setInterval(updateAll, 1000);
+  updateAll();
 
   const azkar = [
     "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
