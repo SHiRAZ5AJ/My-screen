@@ -2,8 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مواقيت حمص">
+<meta name="theme-color" content="#050505">
 <title>الشاشة الإسلامية - حمص</title>
+
+<!-- أيقونة التطبيق المخصصة: هلال ومسجد خالد بن الوليد -->
+<link id="app-icon" rel="icon" type="image/svg+xml">
+<link id="apple-icon" rel="apple-touch-icon">
+
 <style>
   @import url('https://googleapis.com');
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,9 +60,7 @@
   }
 
   @keyframes shine {
-    to {
-      background-position: 200% center;
-    }
+    to { background-position: 200% center; }
   }
 
   .clock-box { text-align: center; margin: auto 0; }
@@ -94,7 +101,7 @@
     </div>
   </div>
 
-  <!-- الاسم الكبير بالذهبي اللامع فوق التوقيت بمسافة مناسبة -->
+  <!-- الاسم الكبير بالذهبي اللامع -->
   <div class="owner-name-wrap">
     <div class="shiny-gold-name">( عبد الرحمن مصطفى عباس الكن )</div>
   </div>
@@ -118,6 +125,64 @@
   <div class="azkar-box" id="zekr">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
 
 <script>
+  // 1. توليد أيقونة الهلال ومسجد خالد بن الوليد بدقة عالية للشاشة الرئيسية
+  (function generateKhaledMosqueIcon() {
+    const svgIcon = `
+      <svg xmlns="http://w3.org" viewBox="0 0 512 512">
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#262018"/>
+            <stop offset="100%" stop-color="#070707"/>
+          </radialGradient>
+          <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fcf6ba"/>
+            <stop offset="50%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#996515"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+        <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="url(#gold)" stroke-width="10"/>
+        <!-- الهلال الذهبي -->
+        <path d="M275 68c-44 0-80 36-80 80s36 80 80 80c17 0 33-5 46-14-24 6-50-7-58-31-9-26 5-55 31-64 7-2 14-3 21-3-11-30-24-48-40-48z" fill="url(#gold)"/>
+        <!-- المئذنة اليسرى -->
+        <rect x="92" y="185" width="26" height="235" fill="url(#gold)"/>
+        <polygon points="88,185 122,185 105,130" fill="url(#gold)"/>
+        <rect x="85" y="235" width="40" height="8" rx="4" fill="#fcf6ba"/>
+        <rect x="85" y="295" width="40" height="8" rx="4" fill="#fcf6ba"/>
+        <!-- المئذنة اليمنى -->
+        <rect x="394" y="185" width="26" height="235" fill="url(#gold)"/>
+        <polygon points="390,185 424,185 407,130" fill="url(#gold)"/>
+        <rect x="387" y="235" width="40" height="8" rx="4" fill="#fcf6ba"/>
+        <rect x="387" y="295" width="40" height="8" rx="4" fill="#fcf6ba"/>
+        <!-- القبة الكبيرة الوسطى والقباب الجانبية لمسجد خالد بن الوليد -->
+        <path d="M180 310 C180 225, 332 225, 332 310 Z" fill="url(#gold)"/>
+        <path d="M130 330 C130 275, 195 275, 195 330 Z" fill="url(#gold)" opacity="0.9"/>
+        <path d="M317 330 C317 275, 382 275, 382 330 Z" fill="url(#gold)" opacity="0.9"/>
+        <!-- جسم المسجد والأقواس -->
+        <rect x="125" y="328" width="262" height="92" rx="6" fill="url(#gold)"/>
+        <path d="M232 420 V368 a24 24 0 0 1 48 0 V420 Z" fill="#12100d"/>
+        <path d="M162 420 V378 a16 16 0 0 1 32 0 V420 Z" fill="#12100d"/>
+        <path d="M318 420 V378 a16 16 0 0 1 32 0 V420 Z" fill="#12100d"/>
+        <rect x="75" y="420" width="362" height="14" rx="7" fill="#fcf6ba"/>
+      </svg>`;
+
+    const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+    document.getElementById('app-icon').href = svgUrl;
+
+    // تحويل الأيقونة لصورة PNG لكي يتعرف عليها الآيفون (Apple Touch Icon) بدقة عالية
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      document.getElementById('apple-icon').href = canvas.toDataURL('image/png');
+    };
+    img.src = svgUrl;
+  })();
+
+  // 2. حساب مواقيت الصلاة فلكياً لمدينة حمص
   function calcHomsPrayers(date) {
     const lat = 34.7324, lng = 36.7137, tz = 3;
     const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
@@ -157,73 +222,3 @@
     }
     return res;
   }
-
-  function to12Hour(time24) {
-    let [h, m] = time24.split(':').map(Number);
-    let suffix = h >= 12 ? 'م' : 'ص';
-    h = h % 12 || 12;
-    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${suffix}`;
-  }
-
-  function updateAll() {
-    const now = new Date();
-    let h = now.getHours();
-    const m = String(now.getMinutes()).padStart(2, '0');
-    const s = String(now.getSeconds()).padStart(2, '0');
-    const ampm = h >= 12 ? 'م' : 'ص';
-    h = h % 12 || 12;
-    document.getElementById('clock').textContent = `${String(h).padStart(2, '0')}:${m}:${s}`;
-    document.getElementById('ampm').textContent = ampm;
-
-    document.getElementById('greg-date').textContent = now.toLocaleDateString('ar-SY', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-    try {
-      document.getElementById('hijri-date').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-    } catch(e) { document.getElementById('hijri-date').textContent = ''; }
-
-    const pTimes = calcHomsPrayers(now);
-    ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].forEach(p => {
-      document.getElementById(p).textContent = to12Hour(pTimes[p]);
-    });
-
-    const list = [
-      { name: 'الفجر', time: pTimes.Fajr },
-      { name: 'الظهر', time: pTimes.Dhuhr },
-      { name: 'العصر', time: pTimes.Asr },
-      { name: 'المغرب', time: pTimes.Maghrib },
-      { name: 'العشاء', time: pTimes.Isha }
-    ];
-    let next = null, minDiff = Infinity;
-    for (let p of list) {
-      let [ph, pm] = p.time.split(':').map(Number);
-      let pDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), ph, pm, 0);
-      if (pDate <= now) pDate.setDate(pDate.getDate() + 1);
-      let diff = pDate - now;
-      if (diff < minDiff) { minDiff = diff; next = p; }
-    }
-    const hrs = Math.floor(minDiff / 3600000);
-    const mins = Math.floor((minDiff % 3600000) / 60000);
-    const secs = Math.floor((minDiff % 60000) / 1000);
-    document.getElementById('next-prayer').textContent = `المتبقي لصلاة ${next.name}: ${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
-  }
-
-  setInterval(updateAll, 1000);
-  updateAll();
-
-  const azkar = [
-    "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
-    "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
-    "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
-    "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
-    "اسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
-    "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
-    "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
-    "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ"
-  ];
-  let idx = 0;
-  setInterval(() => {
-    idx = (idx + 1) % azkar.length;
-    document.getElementById('zekr').textContent = azkar[idx];
-  }, 30000);
-</script>
-</body>
-</html>
